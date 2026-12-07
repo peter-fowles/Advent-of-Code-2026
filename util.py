@@ -18,5 +18,8 @@ def get_input(path: str, data_type: type = str) -> list:
         sys.exit(1)
     return input_list
 
+def output_solution(solution):
+    print(f'The solution is {solution}')
+
 if __name__ == '__main__':
     print(get_input('test_input.txt'))

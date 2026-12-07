@@ -8,7 +8,11 @@ def get_input(path: str, data_type: type = str) -> list:
                 line = f.readline().strip()
                 if not line:
                     break
-                input_list.append(line)
+                try:
+                    input_list.append(data_type(line))
+                except ValueError:
+                    print(f'data type of input is not compatible with {data_type}')
+                    sys.exit(1)
     except FileNotFoundError:
         print(f'{path} does not exist')
         sys.exit(1)

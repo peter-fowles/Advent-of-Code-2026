@@ -14,12 +14,19 @@ def get_frequencies(data: list[int]) -> dict[int, int]:
         frequencies[line] += 1
     return frequencies
 
-def sort_values_by_count(frequencies: dict[int, int]) -> list[int]:
-    return sorted([value for value in frequencies], key=lambda value: frequencies[value], reverse=True)
+def sort_values_by_count(frequencies: dict[int, int], reverse:bool=False) -> list[int]:
+    return sorted([value for value in frequencies], key=lambda value: frequencies[value], reverse=reverse)
 
-def solve(data: list[int]) -> int:
+def solve_most_common(data: list[int]) -> int:
     freqs = get_frequencies(values)
-    sorted_values = sort_values_by_count(freqs)
+    sorted_values = sort_values_by_count(freqs, reverse=True)
+    if len(sorted_values) < 3:
+        raise ValueError('Not enough values in input data')
+    return sorted_values[0] * sorted_values[1] * sorted_values[2]
+
+def solve_least_common(data: list[int]) -> int:
+    freqs = get_frequencies(values)
+    sorted_values = sort_values_by_count(freqs, reverse=False)
     if len(sorted_values) < 3:
         raise ValueError('Not enough values in input data')
     return sorted_values[0] * sorted_values[1] * sorted_values[2]
@@ -27,4 +34,5 @@ def solve(data: list[int]) -> int:
 
 if __name__ == '__main__':
     values = util.get_input(str(Path(__file__).resolve().parent / 'input.txt'), int)
-    util.output_solution(solve(values))
+    util.output_solution(solve_most_common(values))
+    util.output_solution(solve_least_common(values))

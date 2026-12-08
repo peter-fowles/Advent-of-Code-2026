@@ -1,0 +1,17 @@
+from pathlib import Path
+import sys
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+import util
+
+def solve(values):
+    pass
+
+if __name__ == '__main__':
+    values = util.get_input(str(Path(__file__).resolve().parent / 'input.txt'), list)
+    print('Part 1:')
+    util.output_solution(solve(values))
+    print('Part 2:')
+    util.output_solution(solve(values))

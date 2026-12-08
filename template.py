@@ -10,7 +10,7 @@ def solve(values):
     pass
 
 if __name__ == '__main__':
-    values = util.get_input(str(Path(__file__).resolve().parent / 'input.txt'), list)
+    values = util.get_input(str(Path(__file__).resolve().parent / 'input.txt'), data_type=str)
     print('Part 1:')
     util.output_solution(solve(values))
     print('Part 2:')
